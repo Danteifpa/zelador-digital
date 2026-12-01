@@ -53,7 +53,7 @@ jobs:
 
       - name: Guardar por 90 dias
         if: steps.segredos.outputs.configurado == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backup-banco-${{ github.run_number }}
           path: ${{ env.ARQUIVO }}
