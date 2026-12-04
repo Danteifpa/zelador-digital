@@ -3,6 +3,7 @@ import { normalizarEstado, rotuloDoEstado } from '../../lib/status'
 import { rotuloDaCategoria } from '../../lib/categorias'
 import { nomeDoOrgao, orgaoDoChamado } from '../../lib/orgaos'
 import { rotuloDoPrazo, situacaoDoPrazo } from '../../lib/prazos'
+import { SeloRiscoChuva } from '../BadgeRiscoChuva'
 
 const ACOES = {
   pendente: [['em_analise', 'Colocar em análise'], ['resolvido', 'Marcar como resolvido']],
@@ -32,6 +33,7 @@ export default function DetalheSelecionada({ item, carregandoAcao, alterarStatus
           <p className="text-[11px] font-black" style={{ color: corCriticidade(item.gut.pontuacao) }}>
             GUT {item.gut.pontuacao} — {rotuloCriticidade(item.gut.pontuacao)}
           </p>
+          {item.gut.riscoClimatico && <SeloRiscoChuva probabilidade={item.gut.probabilidadeChuva} />}
         </div>
       </div>
       {item.descricao && <p className="mt-3 text-xs text-slate-700 break-words">{item.descricao}</p>}

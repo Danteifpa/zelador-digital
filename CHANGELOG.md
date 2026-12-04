@@ -5,6 +5,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- Rua/passarela e bairro preenchidos pelo GPS no registro (Nominatim/OpenStreetMap), com edição manual; entram na descrição da ocorrência. Sem internet, o registro segue como antes.
+- Selo "Risco Climático (Chuva Prevista)" para alagamento, esgoto, lixo e bueiro quando a chance de chuva nas próximas 24 horas passa de 60% (Open-Meteo), com +1 na urgência da matriz GUT (teto 5).
 - Encaminhamento de chamados por órgão, com regra de acesso por órgão no banco.
 - Prazo de atendimento por órgão, aviso de atraso e filtro "Atrasados" no Painel de Gestão.
 - Ordem de serviço para a equipe de campo (A4 ou WhatsApp) e relatório mensal por órgão e bairro.

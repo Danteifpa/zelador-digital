@@ -1,4 +1,6 @@
 import AvisoFoto from '../components/AvisoFoto'
+import BadgeRiscoChuva from '../components/BadgeRiscoChuva'
+import CamposEndereco from '../components/CamposEndereco'
 import IconeCategoria from '../components/IconeCategoria'
 import PrivacidadeFoto from '../components/PrivacidadeFoto'
 import { CATEGORIAS } from '../lib/categorias'
@@ -6,7 +8,7 @@ import { CENTRO_COMUNITARIO } from '../lib/geo'
 import { formatarKm } from '../lib/gestao'
 import { Camera, MapPin, RefreshCw, Save, Send, Volume2, Mic } from 'lucide-react'
 
-export default function TelaRegistrar({ alternarReconhecimentoVoz, borrarAreasDaFoto, capturandoGps, categoria, distanciaAtualKm, enviando, estaOnline, falarTexto, fotoPreview, gravandoVoz, handleFotoChange, handleSubmit, localizacao, modo, obterLocalizacaoAtual, origemLocalizacao, pontoReferencia, processandoFoto, removerFoto, rostosBorrados, selecionarCategoria, setPontoReferencia }) {
+export default function TelaRegistrar({ alternarReconhecimentoVoz, borrarAreasDaFoto, capturandoGps, categoria, distanciaAtualKm, endereco, enviando, estaOnline, falarTexto, fotoPreview, gravandoVoz, handleFotoChange, handleSubmit, localizacao, modo, obterLocalizacaoAtual, origemLocalizacao, pontoReferencia, processandoFoto, removerFoto, rostosBorrados, selecionarCategoria, setPontoReferencia }) {
   return (
     <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs space-y-5">
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -167,6 +169,10 @@ export default function TelaRegistrar({ alternarReconhecimentoVoz, borrarAreasDa
           </div>
         )}
       </div>
+
+      {localizacao && <BadgeRiscoChuva ocorrencia={{ categoria, descricao: pontoReferencia, ...localizacao }} />}
+
+      <CamposEndereco endereco={endereco} estaOnline={estaOnline} grande={modo === 'facil'} />
 
       <div>
         <div className="flex items-center justify-between mb-2">

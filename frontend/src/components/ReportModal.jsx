@@ -5,6 +5,8 @@ import { protocoloCivico } from '../lib/protocolo'
 import { formatarKm } from '../lib/gestao'
 import BotaoAvisos from './BotaoAvisos'
 import AvisoFoto from './AvisoFoto'
+import BadgeRiscoChuva from './BadgeRiscoChuva'
+import CamposEndereco from './CamposEndereco'
 import PrivacidadeFoto from './PrivacidadeFoto'
 import PesquisaUsabilidade from './PesquisaUsabilidade'
 
@@ -295,6 +297,10 @@ export default function ReportModal({ onFechar, modo, falarTexto, estaOnline, ca
                 {form.localizacao ? 'Atualizar localização' : 'Obter localização'}
               </button>
 
+              {form.localizacao && <BadgeRiscoChuva ocorrencia={{ categoria: form.categoria, descricao: form.pontoReferencia, ...form.localizacao }} />}
+
+              <CamposEndereco endereco={form.endereco} estaOnline={estaOnline} grande={facil} />
+
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label htmlFor="referencia-ocorrencia" className={`font-bold text-slate-700 ${facil ? 'text-base' : 'text-sm'}`}>
@@ -341,6 +347,9 @@ export default function ReportModal({ onFechar, modo, falarTexto, estaOnline, ca
                   {form.localizacao
                     ? `${form.localizacao.latitude.toFixed(5)}, ${form.localizacao.longitude.toFixed(5)}`
                     : 'Sem localização'}
+                  {(form.endereco.rua || form.endereco.bairro) && (
+                    <span className="block text-xs text-slate-700 mt-0.5">{[form.endereco.rua, form.endereco.bairro].filter(Boolean).join(', ')}</span>
+                  )}
                   {form.pontoReferencia.trim() && <span className="block text-xs text-slate-500 mt-0.5">{form.pontoReferencia.trim()}</span>}
                 </LinhaResumo>
               </dl>

@@ -33,6 +33,8 @@ import ModalConsultaProtocolo from './components/ModalConsultaProtocolo'
 import ModalDuplicata from './components/ModalDuplicata'
 import ModalNotificacoes from './components/ModalNotificacoes'
 import ModalSobre from './components/ModalSobre'
+import useEnderecoAutomatico from './lib/useEnderecoAutomatico'
+import { montarDescricao } from './lib/enderecoReverso'
 import { MARCA } from './lib/marca'
 
 // Módulos pesados (Leaflet, Painel de Gestão, gerador de QR Code) só são descarregados quando
@@ -108,6 +110,7 @@ export default function App() {
   const [origemLocalizacao, setOrigemLocalizacao] = useState('gps')
   const [capturandoGps, setCapturandoGps] = useState(false)
   const [pontoReferencia, setPontoReferencia] = useState('')
+  const endereco = useEnderecoAutomatico(localizacao, estaOnline)
   const [gravandoVoz, setGravandoVoz] = useState(false)
   const [enviando, setEnviando] = useState(false)
 
@@ -783,7 +786,7 @@ export default function App() {
         const itemOffline = {
           id: idOcorrencia,
           categoria,
-          descricao: pontoReferencia.trim() || 'Ocorrência registrada offline',
+          descricao: montarDescricao(pontoReferencia, endereco, 'Ocorrência registrada offline'),
           latitude: localizacao.latitude,
           longitude: localizacao.longitude,
           foto: fotoOtimizada || null,
@@ -802,7 +805,7 @@ export default function App() {
           id: itemOffline.id,
           categoria,
           foto_url: fotoPreview,
-          descricao: `${pontoReferencia.trim() || 'Ocorrência comunitária'} (Salvo Offline)`,
+          descricao: `${montarDescricao(pontoReferencia, endereco, 'Ocorrência comunitária')} (Salvo Offline)`,
           pendenteDeEnvio: true,
           latitude: localizacao.latitude,
           longitude: localizacao.longitude,
@@ -810,6 +813,7 @@ export default function App() {
         })
 
         setPontoReferencia('')
+        endereco.limpar()
         setFoto(null)
         setFotoPreview(null)
         return
@@ -837,7 +841,7 @@ export default function App() {
       const ocorrenciaCriada = await inserirOcorrencia({
         id: idOcorrencia,
         categoria: categoria,
-        descricao: pontoReferencia.trim() || 'Ocorrência registrada pela comunidade',
+        descricao: montarDescricao(pontoReferencia, endereco, 'Ocorrência registrada pela comunidade'),
         foto_url: urlFotoPublica,
         localizacao: pontoWKT,
         status: 'pendente'
@@ -852,13 +856,14 @@ export default function App() {
         id: ocorrenciaCriada?.id,
         categoria,
         foto_url: urlFotoPublica,
-        descricao: pontoReferencia.trim() || 'Ocorrência registrada pela comunidade',
+        descricao: montarDescricao(pontoReferencia, endereco, 'Ocorrência registrada pela comunidade'),
         latitude: localizacao.latitude,
         longitude: localizacao.longitude,
         status: 'pendente'
       })
 
       setPontoReferencia('')
+      endereco.limpar()
       setFoto(null)
       setFotoPreview(null)
       carregarRegistos()
@@ -869,7 +874,7 @@ export default function App() {
           const itemOffline = {
             id: idOcorrencia,
             categoria,
-            descricao: pontoReferencia.trim() || 'Ocorrência registrada pela comunidade',
+            descricao: montarDescricao(pontoReferencia, endereco, 'Ocorrência registrada pela comunidade'),
             latitude: localizacao.latitude,
             longitude: localizacao.longitude,
             foto: fotoOtimizada || null,
@@ -891,6 +896,7 @@ export default function App() {
             status: 'pendente'
           })
           setPontoReferencia('')
+          endereco.limpar()
           setFoto(null)
           setFotoPreview(null)
           return
@@ -1063,6 +1069,7 @@ export default function App() {
               distanciaKm: distanciaAtualKm,
               raioMaximoKm: CENTRO_COMUNITARIO.raioMaximoKm,
               pontoReferencia,
+              endereco,
               gravandoVoz,
               enviando
             }}
@@ -1129,7 +1136,7 @@ export default function App() {
 
         {/* 2. REPORTAR */}
         {abaAtiva === 'reportar' && (
-          <TelaRegistrar alternarReconhecimentoVoz={alternarReconhecimentoVoz} borrarAreasDaFoto={borrarAreasDaFoto} capturandoGps={capturandoGps} categoria={categoria} distanciaAtualKm={distanciaAtualKm} enviando={enviando} estaOnline={estaOnline} falarTexto={falarTexto} fotoPreview={fotoPreview} gravandoVoz={gravandoVoz} handleFotoChange={handleFotoChange} handleSubmit={handleSubmit} localizacao={localizacao} modo={modo} obterLocalizacaoAtual={obterLocalizacaoAtual} origemLocalizacao={origemLocalizacao} pontoReferencia={pontoReferencia} processandoFoto={processandoFoto} removerFoto={removerFoto} rostosBorrados={rostosBorrados} selecionarCategoria={selecionarCategoria} setPontoReferencia={setPontoReferencia} />
+          <TelaRegistrar alternarReconhecimentoVoz={alternarReconhecimentoVoz} borrarAreasDaFoto={borrarAreasDaFoto} capturandoGps={capturandoGps} categoria={categoria} distanciaAtualKm={distanciaAtualKm} endereco={endereco} enviando={enviando} estaOnline={estaOnline} falarTexto={falarTexto} fotoPreview={fotoPreview} gravandoVoz={gravandoVoz} handleFotoChange={handleFotoChange} handleSubmit={handleSubmit} localizacao={localizacao} modo={modo} obterLocalizacaoAtual={obterLocalizacaoAtual} origemLocalizacao={origemLocalizacao} pontoReferencia={pontoReferencia} processandoFoto={processandoFoto} removerFoto={removerFoto} rostosBorrados={rostosBorrados} selecionarCategoria={selecionarCategoria} setPontoReferencia={setPontoReferencia} />
         )}
 
         {/* 3. MAPA */}

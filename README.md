@@ -35,6 +35,7 @@ O morador fotografa um buraco, um poste apagado, lixo acumulado ou um vazamento 
 - **Avisos no celular** (Web Push) quando o status muda: *Pendente → Em análise → Resolvido*.
 - **Funciona offline**: registros ficam no celular (IndexedDB) e são enviados sozinhos quando a rede volta; lista e mapa abrem com os últimos dados salvos.
 - **Instalável** na tela inicial (PWA), com aviso quando há uma versão nova.
+- Rua e bairro preenchidos pelo GPS ([Nominatim](https://nominatim.org), © colaboradores do OpenStreetMap) e alerta de chuva prevista ([Open-Meteo](https://open-meteo.com), CC BY 4.0). A API gratuita do Open-Meteo é só para uso não comercial.
 - Foto comprimida no próprio celular (≈ 1280 px, WebP) e GPS lido da foto (EXIF).
 
 **Para a gestão comunitária**
@@ -115,6 +116,8 @@ npm run dev        # http://localhost:5173
 | `VITE_SUPABASE_URL` | projeto de produção | URL do Supabase |
 | `VITE_SUPABASE_ANON_KEY` | chave pública de produção | Chave pública (*publishable*) do Supabase |
 | `VITE_VAPID_PUBLIC_KEY` | chave de produção | Chave pública dos avisos push |
+| `VITE_NOMINATIM_URL` | servidor público do OpenStreetMap | Geocodificação reversa (rua e bairro) |
+| `VITE_CLIMA_URL` | API gratuita do Open-Meteo (uso não comercial) | Previsão de chuva |
 
 As chaves acima são **públicas** por definição: a proteção dos dados é feita pelas regras de acesso (RLS) no banco. Segredos (chave privada VAPID, chave de serviço) ficam só no Supabase.
 
