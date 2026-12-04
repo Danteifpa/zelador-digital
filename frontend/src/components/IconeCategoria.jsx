@@ -1,4 +1,4 @@
-import { Construction, Droplets, Footprints, Lightbulb, MapPin, TrafficCone, Trash2, TreeDeciduous, Waves } from 'lucide-react'
+import { Construction, Droplets, Flame, FlameKindling, Footprints, Lightbulb, MapPin, TrafficCone, Trash2, TreeDeciduous, Waves, Wheat } from 'lucide-react'
 
 // Um ícone e uma cor por tipo de problema (os mesmos do mapa: lib/iconesSvg.js).
 const ICONES = {
@@ -10,6 +10,9 @@ const ICONES = {
   arvore: { Icone: TreeDeciduous, cor: 'text-green-600', fundo: 'bg-green-50 border-green-200' },
   calcada: { Icone: Footprints, cor: 'text-violet-600', fundo: 'bg-violet-50 border-violet-200' },
   sinalizacao: { Icone: TrafficCone, cor: 'text-rose-600', fundo: 'bg-rose-50 border-rose-200' },
+  queimada: { Icone: FlameKindling, cor: 'text-stone-600', fundo: 'bg-stone-100 border-stone-300' },
+  incendio: { Icone: Flame, cor: 'text-red-600', fundo: 'bg-red-50 border-red-200' },
+  terreno_seco: { Icone: Wheat, cor: 'text-yellow-700', fundo: 'bg-yellow-50 border-yellow-300' },
   outro: { Icone: MapPin, cor: 'text-slate-600', fundo: 'bg-slate-100 border-slate-200' }
 }
 

@@ -15,7 +15,10 @@ const TODAS_AS_CATEGORIAS = [
   { id: 'alagamento', label: 'Alagamento', curto: 'Alagamento', cor: '#0d9488', icon: '🌊', border: 'border-teal-400', activeBg: 'bg-teal-600 text-white', fala: 'Selecionado: Alagamento' },
   { id: 'arvore', label: 'Árvore ou galho', curto: 'Árvores', cor: '#16a34a', icon: '🌳', border: 'border-green-400', activeBg: 'bg-green-600 text-white', fala: 'Selecionado: Árvore caída ou galho perigoso' },
   { id: 'calcada', label: 'Calçada quebrada', curto: 'Calçadas', cor: '#7c3aed', icon: '🚶', border: 'border-violet-400', activeBg: 'bg-violet-600 text-white', fala: 'Selecionado: Calçada quebrada ou sem acessibilidade' },
-  { id: 'sinalizacao', label: 'Sinalização', curto: 'Sinalização', cor: '#e11d48', icon: '🚦', border: 'border-rose-400', activeBg: 'bg-rose-600 text-white', fala: 'Selecionado: Sinalização ou semáforo com defeito' }
+  { id: 'sinalizacao', label: 'Sinalização', curto: 'Sinalização', cor: '#e11d48', icon: '🚦', border: 'border-rose-400', activeBg: 'bg-rose-600 text-white', fala: 'Selecionado: Sinalização ou semáforo com defeito' },
+  { id: 'queimada', label: 'Queima de lixo / fumaça', curto: 'Queimadas', cor: '#57534e', icon: '💨', border: 'border-stone-400', activeBg: 'bg-stone-600 text-white', fala: 'Selecionado: Queima de lixo ou fumaça' },
+  { id: 'incendio', label: 'Foco de incêndio em vegetação', curto: 'Incêndios', cor: '#dc2626', icon: '🔥', border: 'border-red-400', activeBg: 'bg-red-600 text-white', fala: 'Selecionado: Foco de incêndio em vegetação. Se houver perigo, ligue um nove três' },
+  { id: 'terreno_seco', label: 'Terreno seco / risco de queimada', curto: 'Terreno seco', cor: '#a16207', icon: '🌾', border: 'border-yellow-500', activeBg: 'bg-yellow-700 text-white', fala: 'Selecionado: Terreno seco com risco de queimada' }
 ]
 
 // Categorias que o morador vê: todas ou só as ativas na marca (VITE_CATEGORIAS).

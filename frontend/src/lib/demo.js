@@ -21,7 +21,10 @@ const MODELOS = [
   ['iluminacao', 'Três postes apagados na mesma rua'],
   ['arvore', 'Galho grande ameaçando cair na fiação'],
   ['calcada', 'Calçada quebrada, cadeirante não passa'],
-  ['sinalizacao', 'Placa de pare caída']
+  ['sinalizacao', 'Placa de pare caída'],
+  ['queimada', 'Queima de lixo no quintal, muita fumaça'],
+  ['incendio', 'Fogo no mato perto das casas'],
+  ['terreno_seco', 'Terreno baldio com mato seco']
 ]
 
 /** Gerador de números pseudoaleatórios com semente (mesmos dados a cada abertura). */

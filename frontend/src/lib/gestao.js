@@ -1,6 +1,7 @@
 // Funções puras do Painel de Gestão: priorização GUT, distâncias, datas e protocolo.
 import { estaResolvido, etapaDoEstado, normalizarEstado } from './status'
 import { temRiscoClimatico } from './riscoChuva'
+import { temAlertaDeQueimada } from './alertaAmbiental'
 
 export const RAIO_RECURRENCIA_METROS = 500
 export const CENTRO_ANANINDEUA = [-1.365, -48.375]
@@ -38,6 +39,9 @@ export function escapeCsv(valor) {
 
 export function categoriaGravidade(categoria = '') {
   const normalizada = categoria.toLowerCase()
+  if (normalizada === 'incendio') return 5
+  if (normalizada === 'queimada') return 4
+  if (normalizada === 'terreno_seco') return 3
   if (normalizada.includes('esgoto') || normalizada.includes('saneamento') || normalizada.includes('hospitalar') || normalizada.includes('acumulado')) return 5
   if (normalizada.includes('alagamento')) return 5
   if (normalizada.includes('buraco') || normalizada.includes('via') || normalizada.includes('arvore') || normalizada.includes('sinalizacao')) return 4
@@ -62,13 +66,15 @@ export function tendenciaPorContexto(item, recorrente, dataAtual = new Date()) {
   return recorrente || periodoChuvoso ? 4 : 3
 }
 
-export function calcularPontuacaoGUT(item, ocorrencias = [], agora = new Date(), { probabilidadeChuva = null } = {}) {
+export function calcularPontuacaoGUT(item, ocorrencias = [], agora = new Date(), { probabilidadeChuva = null, alertaAmbiental = null } = {}) {
   const recorrente = ocorrencias.some((outro) => outro.id !== item.id && distanciaMetros(item, outro) <= RAIO_RECURRENCIA_METROS)
   const gravidade = categoriaGravidade(item.categoria)
   // Chuva prevista agrava drenagem e lixo: +1 na urgência, sem passar do teto 5 da matriz.
   const riscoClimatico = temRiscoClimatico(item, probabilidadeChuva)
-  const urgencia = Math.min(5, urgenciaPorData(item.created_at, item.status, agora) + (riscoClimatico ? 1 : 0))
-  const tendencia = tendenciaPorContexto(item, recorrente, agora)
+  // Queimada sob fumaça ou calor seco: +2 na urgência e +1 na tendência, com o mesmo teto.
+  const alertaQueimada = temAlertaDeQueimada(item, alertaAmbiental)
+  const urgencia = Math.min(5, urgenciaPorData(item.created_at, item.status, agora) + (riscoClimatico ? 1 : 0) + (alertaQueimada ? 2 : 0))
+  const tendencia = Math.min(5, tendenciaPorContexto(item, recorrente, agora) + (alertaQueimada ? 1 : 0))
   return {
     gravidade,
     urgencia,
@@ -76,7 +82,9 @@ export function calcularPontuacaoGUT(item, ocorrencias = [], agora = new Date(),
     pontuacao: gravidade * urgencia * tendencia,
     recorrente,
     riscoClimatico,
-    probabilidadeChuva
+    probabilidadeChuva,
+    alertaQueimada,
+    alertaAmbiental
   }
 }
 

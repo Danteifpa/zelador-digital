@@ -43,6 +43,18 @@ begin
   exception when check_violation then
     perform pg_temp.verificar(true, 'categoria desconhecida recusada');
   end;
+
+  perform set_config('request.headers', '{"x-forwarded-for":"203.0.113.12"}', true);
+  set local role anon;
+  insert into public.ocorrencias (categoria, descricao, status, localizacao)
+  values ('queimada', 'queimada de teste', 'pendente', 'SRID=4326;POINT(-48.39 -1.365)'),
+         ('incendio', 'queimada de teste', 'pendente', 'SRID=4326;POINT(-48.39 -1.365)'),
+         ('terreno_seco', 'queimada de teste', 'pendente', 'SRID=4326;POINT(-48.39 -1.365)');
+  reset role;
+  perform pg_temp.verificar((select count(*) = 3 from public.ocorrencias where descricao = 'queimada de teste' and orgao = 'meio_ambiente'),
+    'categorias de queimada aceitas e enviadas ao meio ambiente');
+  -- Não contam nos testes seguintes (a transparência soma os abertos do bairro).
+  delete from public.ocorrencias where descricao = 'queimada de teste';
 end $t$;
 
 -- 2) Denúncias: uma por celular, foto oculta com 3, view esconde do público -----------

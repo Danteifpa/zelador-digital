@@ -54,7 +54,7 @@ O que **não** coletamos: nome, CPF, telefone ou e-mail de quem registra. O ende
 
 **Dados abertos:** a página "Transparência" permite baixar os registros sem foto, sem descrição e com a localização arredondada (cerca de 100 m).
 
-**Serviços consultados:** para preencher a rua e o bairro, o ponto do GPS é enviado ao OpenStreetMap (Nominatim). Para o alerta de chuva, a posição aproximada (cerca de 5 km) é enviada ao Open-Meteo. Esses serviços também veem o endereço de internet do aparelho.
+**Serviços consultados:** para preencher a rua e o bairro, o ponto do GPS é enviado ao OpenStreetMap (Nominatim). Para os alertas de chuva, fumaça e calor seco, a posição aproximada (cerca de 5 km) é enviada ao Open-Meteo. Esses serviços também veem o endereço de internet do aparelho.
 
 ## 6. Base legal (LGPD)
 

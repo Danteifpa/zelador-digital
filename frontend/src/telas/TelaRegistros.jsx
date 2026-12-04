@@ -1,4 +1,8 @@
+import { useMemo } from 'react'
+import { SeloCondicoes } from '../components/AlertaAmbiental'
 import IconeCategoria from '../components/IconeCategoria'
+import { categoriaDeQueimada } from '../lib/alertaAmbiental'
+import useAlertaAmbiental from '../lib/useAlertaAmbiental'
 import { textoConfirmacoes } from '../lib/apoios'
 import { CATEGORIAS, rotuloDaCategoria } from '../lib/categorias'
 import { feedbackSensorial } from '../lib/feedbackSensorial'
@@ -8,6 +12,9 @@ import { classeEtiquetaDoEstado, rotuloDoEstado } from '../lib/status'
 import { RefreshCw, Search, Users } from 'lucide-react'
 
 export default function TelaRegistros({ TAMANHO_PAGINA_LISTA, buscaTexto, carregandoRegistos, carregarRegistos, chaveFiltrosLista, filtroCategoria, filtroStatus, limiteLista, registos, registosFiltrados, registosVisiveis, setBuscaTexto, setFiltroCategoria, setFiltroStatus, setOcorrenciaSelecionada, setPaginaLista, totalPendentes, totalResolvidos }) {
+  // Na lista, o indicador fica só nos chamados de queimada: o clima é o mesmo para a cidade toda.
+  const alertaPorId = useAlertaAmbiental(useMemo(() => registosVisiveis.filter(categoriaDeQueimada), [registosVisiveis]))
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -167,6 +174,7 @@ export default function TelaRegistros({ TAMANHO_PAGINA_LISTA, buscaTexto, carreg
                     </span>
                   </div>
                   <p className="text-xs text-slate-600 mt-1 line-clamp-1">{reg.descricao}</p>
+                  {alertaPorId.has(reg.id) && <span className="mt-1 block"><SeloCondicoes alerta={alertaPorId.get(reg.id)} /></span>}
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1">
                     <span className="text-[10px] text-slate-500">
                       {reg.created_at ? new Date(reg.created_at).toLocaleDateString('pt-BR') : ''}

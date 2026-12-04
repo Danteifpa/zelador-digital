@@ -5,6 +5,8 @@ import { protocoloCivico } from '../lib/protocolo'
 import { formatarKm } from '../lib/gestao'
 import BotaoAvisos from './BotaoAvisos'
 import AvisoFoto from './AvisoFoto'
+import AlertaAmbiental from './AlertaAmbiental'
+import AvisoBombeiros from './AvisoBombeiros'
 import BadgeRiscoChuva from './BadgeRiscoChuva'
 import CamposEndereco from './CamposEndereco'
 import PrivacidadeFoto from './PrivacidadeFoto'
@@ -212,6 +214,8 @@ export default function ReportModal({ onFechar, modo, falarTexto, estaOnline, ca
             </fieldset>
           ) : passo === 1 ? (
             <div className="space-y-3">
+              <AvisoBombeiros categoria={form.categoria} />
+
               {!form.fotoPreview && !form.processandoFoto && <AvisoFoto grande={facil} />}
 
               {form.processandoFoto ? (
@@ -298,6 +302,7 @@ export default function ReportModal({ onFechar, modo, falarTexto, estaOnline, ca
               </button>
 
               {form.localizacao && <BadgeRiscoChuva ocorrencia={{ categoria: form.categoria, descricao: form.pontoReferencia, ...form.localizacao }} />}
+              {form.localizacao && <AlertaAmbiental ocorrencia={form.localizacao} />}
 
               <CamposEndereco endereco={form.endereco} estaOnline={estaOnline} grande={facil} />
 
