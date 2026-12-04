@@ -1,15 +1,15 @@
-# Zelador Digital — Termos de Uso e Política de Privacidade
+# Rua Viva — Termos de Uso e Política de Privacidade
 
-> **RASCUNHO PENDENTE DE REVISÃO** (versão de 14/11/2026, atualizada em 15/11/2026).
+> **RASCUNHO PENDENTE DE REVISÃO** (versão de 14/11/2026, atualizada em 04/12/2026).
 > Este texto ainda **não foi aprovado** pelo(a) orientador(a) nem por alguém da área jurídica e **não deve ser
 > publicado no app como versão final**. Os trechos entre colchetes, como [e-mail de contato], precisam ser
 > preenchidos. Não é parecer jurídico. Versão editável: https://claude.ai/artifact/QHkYLhCu6H1WkUVqDoDg2H
 
-## 1. O que é o Zelador Digital
+## 1. O que é o Rua Viva
 
-O Zelador Digital é um aplicativo cívico, gratuito e independente, criado como projeto acadêmico [nome do curso e da instituição], para que moradores de Ananindeua (PA) registrem problemas urbanos (lixo, iluminação, buracos, esgoto, alagamento, árvores, calçadas e sinalização) com foto e localização e acompanhem o andamento.
+O Rua Viva é um aplicativo cívico, gratuito e independente, criado como projeto acadêmico [nome do curso e da instituição], para que moradores de Ananindeua (PA) registrem problemas urbanos (lixo, iluminação, buracos, esgoto, alagamento, árvores, calçadas e sinalização) com foto e localização e acompanhem o andamento.
 
-**O Zelador Digital não é um canal oficial da Prefeitura de Ananindeua** nem de qualquer órgão público. Registrar um problema aqui não substitui os canais oficiais (como a Ouvidoria do município ou o telefone 156, quando disponível). A equipe do projeto pode encaminhar os registros aos órgãos responsáveis, mas não garante prazo nem solução.
+**O Rua Viva não é um canal oficial da Prefeitura de Ananindeua** nem de qualquer órgão público. Registrar um problema aqui não substitui os canais oficiais (como a Ouvidoria do município ou o telefone 156, quando disponível). A equipe do projeto pode encaminhar os registros aos órgãos responsáveis, mas não garante prazo nem solução.
 
 ## 2. Quem pode usar
 
@@ -41,6 +41,7 @@ Para manter o app útil e seguro:
 | --- | --- | --- |
 | Foto do problema (rostos borrados) | Mostrar e comprovar o problema | Sim |
 | Localização (GPS) do problema e bairro | Marcar o ponto no mapa e somar por bairro | Sim |
+| Rua ou passarela e bairro preenchidos pelo GPS ou digitados | Descrever o local na ocorrência | Sim |
 | Categoria e descrição | Entender e encaminhar o problema | Sim |
 | Identificador aleatório do celular | Contar um apoio e uma denúncia por celular | Não |
 | Código derivado do endereço de internet (IP) | Limitar registros e denúncias em massa | Não |
@@ -86,7 +87,7 @@ Estes termos podem ser atualizados. A data da última versão aparece no topo. M
 
 ## 12. Contato
 
-Projeto Zelador Digital · [nome da instituição] · [e-mail de contato do projeto]
+Projeto Rua Viva · [nome da instituição] · [e-mail de contato do projeto]
 
 ---
 
