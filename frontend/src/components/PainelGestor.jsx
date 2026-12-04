@@ -30,6 +30,8 @@ import { filtrarPorOrgao, nomeDoOrgao, orgaoDoChamado } from '../lib/orgaos'
 import { estaAtrasado, resumoDosPrazos } from '../lib/prazos'
 import { MARCA } from '../lib/marca'
 import useRiscoChuva from '../lib/useRiscoChuva'
+import useAlertaAmbiental from '../lib/useAlertaAmbiental'
+import { categoriaDeQueimada } from '../lib/alertaAmbiental'
 
 // Sessão fictícia do modo demonstração: gestor geral, sem login.
 const SESSAO_DEMO = { sessao: { user: { email: 'demonstracao@exemplo' } }, ehGestor: true, orgaoGestor: null, carregando: false, erroVerificacao: null, precisaCodigo: false }
@@ -229,11 +231,15 @@ export default function PainelGestor({ ocorrencias = [], onAtualizarDados, demo 
   }
 
   const chuvaPorId = useRiscoChuva(ocorrencias)
+  const alertaPorId = useAlertaAmbiental(useMemo(() => ocorrencias.filter(categoriaDeQueimada), [ocorrencias]))
 
   const ocorrenciasComGut = useMemo(() => ocorrencias.map((item) => ({
     ...item,
-    gut: calcularPontuacaoGUT(item, ocorrencias, new Date(), { probabilidadeChuva: chuvaPorId.get(item.id) ?? null })
-  })), [ocorrencias, chuvaPorId])
+    gut: calcularPontuacaoGUT(item, ocorrencias, new Date(), {
+      probabilidadeChuva: chuvaPorId.get(item.id) ?? null,
+      alertaAmbiental: alertaPorId.get(item.id) ?? null
+    })
+  })), [ocorrencias, chuvaPorId, alertaPorId])
 
   const ocorrenciasFiltradasComGut = useMemo(() => {
     const filtradas = filtrarPorOrgao(ocorrenciasComGut, filtroOrgao).filter((item) => {

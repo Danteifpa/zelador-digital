@@ -22,7 +22,10 @@ const ORGAO_POR_CATEGORIA = {
   buraco: 'vias',
   calcada: 'vias',
   arvore: 'meio_ambiente',
-  sinalizacao: 'transito'
+  sinalizacao: 'transito',
+  queimada: 'meio_ambiente',
+  incendio: 'meio_ambiente',
+  terreno_seco: 'meio_ambiente'
 }
 
 const NOME_POR_ID = Object.fromEntries(ORGAOS.map((o) => [o.id, o.nome]))

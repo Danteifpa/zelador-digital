@@ -82,3 +82,35 @@ describe('bônus de urgência por chuva prevista', () => {
     expect(calcularPontuacaoGUT({ ...chamado, categoria: 'iluminacao' }, [], agora, { probabilidadeChuva: 90 }).riscoClimatico).toBe(false)
   })
 })
+
+describe('bônus GUT de queimada sob fumaça ou calor seco', () => {
+  const agora = new Date('2026-08-15T12:00:00Z')
+  const chamado = { id: 'q', categoria: 'queimada', status: 'pendente', created_at: '2026-08-15T10:00:00Z' }
+  const comFumaca = { alertaAmbiental: { fumaca: true, calorSeco: false } }
+
+  it('soma +2 na urgência e +1 na tendência', () => {
+    const semAlerta = calcularPontuacaoGUT(chamado, [], agora)
+    const gut = calcularPontuacaoGUT(chamado, [], agora, comFumaca)
+    expect([semAlerta.urgencia, semAlerta.tendencia]).toEqual([3, 3])
+    expect([gut.urgencia, gut.tendencia]).toEqual([5, 4])
+    expect(gut.alertaQueimada).toBe(true)
+    expect(gut.pontuacao).toBe(gut.gravidade * 5 * 4)
+  })
+
+  it('vale também para calor seco e não passa do teto 5', () => {
+    const antigo = { ...chamado, categoria: 'terreno_seco', created_at: '2026-08-01T10:00:00Z', total_apoios: 4 }
+    const gut = calcularPontuacaoGUT(antigo, [], agora, { alertaAmbiental: { fumaca: false, calorSeco: true } })
+    expect([gut.urgencia, gut.tendencia]).toEqual([5, 5])
+  })
+
+  it('não vale para outras categorias, resolvidos ou sem alerta', () => {
+    for (const item of [{ ...chamado, categoria: 'lixo' }, { ...chamado, status: 'resolvido' }]) {
+      expect(calcularPontuacaoGUT(item, [], agora, comFumaca).alertaQueimada).toBe(false)
+    }
+    expect(calcularPontuacaoGUT(chamado, [], agora, { alertaAmbiental: { fumaca: false, calorSeco: false } }).alertaQueimada).toBe(false)
+  })
+
+  it('dá gravidade própria às novas categorias', () => {
+    expect(['incendio', 'queimada', 'terreno_seco'].map(categoriaGravidade)).toEqual([5, 4, 3])
+  })
+})

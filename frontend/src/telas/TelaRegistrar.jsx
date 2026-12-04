@@ -1,3 +1,5 @@
+import AlertaAmbiental from '../components/AlertaAmbiental'
+import AvisoBombeiros from '../components/AvisoBombeiros'
 import AvisoFoto from '../components/AvisoFoto'
 import BadgeRiscoChuva from '../components/BadgeRiscoChuva'
 import CamposEndereco from '../components/CamposEndereco'
@@ -17,6 +19,8 @@ export default function TelaRegistrar({ alternarReconhecimentoVoz, borrarAreasDa
           {estaOnline ? 'Online' : 'Sem internet: salva no celular'}
         </span>
       </div>
+
+      {localizacao && <AlertaAmbiental ocorrencia={localizacao} />}
 
       {modo === 'facil' && (
         <div className="bg-amber-100/70 border border-amber-300 rounded-2xl p-3 flex items-center justify-between text-amber-900">
@@ -61,6 +65,8 @@ export default function TelaRegistrar({ alternarReconhecimentoVoz, borrarAreasDa
           })}
         </div>
       </div>
+
+      <AvisoBombeiros categoria={categoria} />
 
       <div>
         <label className={`block font-black text-slate-600 mb-2 ${modo === 'facil' ? 'text-sm' : 'text-xs'}`}>

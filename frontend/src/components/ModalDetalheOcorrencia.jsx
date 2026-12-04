@@ -3,6 +3,7 @@ import { rotuloDaCategoria } from '../lib/categorias'
 import { feedbackSensorial } from '../lib/feedbackSensorial'
 import { protocoloCivico } from '../lib/protocolo'
 import { estaResolvido, etapaDoEstado } from '../lib/status'
+import AlertaAmbiental from './AlertaAmbiental'
 import BadgeRiscoChuva from './BadgeRiscoChuva'
 import BotaoApoio from './BotaoApoio'
 import DenunciarOcorrencia from './DenunciarOcorrencia'
@@ -47,6 +48,7 @@ export default function ModalDetalheOcorrencia({ carregarRegistos, mostrarAlerta
         </div>
 
         <BadgeRiscoChuva ocorrencia={ocorrenciaSelecionada} />
+        <AlertaAmbiental ocorrencia={ocorrenciaSelecionada} />
 
         {ocorrenciaSelecionada.foto_url ? (
           <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">

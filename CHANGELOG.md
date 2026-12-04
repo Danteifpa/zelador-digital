@@ -5,6 +5,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- Categorias "Queima de lixo / fumaça", "Foco de incêndio em vegetação" e "Terreno seco / risco de queimada", encaminhadas ao meio ambiente, com aviso para ligar 193 quando há fogo. Exige a migração `20261204220000_categorias_queimadas.sql` antes de publicar o app.
+- Indicador de fumaça (PM2.5 acima de 25) e de calor seco (34 °C ou mais com umidade até 45%), com dados do Open-Meteo guardados no celular (IndexedDB) para uso sem internet.
+- Selo "Alerta Queimada / El Niño" no Painel, com +2 na urgência e +1 na tendência da matriz GUT (teto 5) para as três categorias de queimada.
 - Rua/passarela e bairro preenchidos pelo GPS no registro (Nominatim/OpenStreetMap), com edição manual; entram na descrição da ocorrência. Sem internet, o registro segue como antes.
 - Selo "Risco Climático (Chuva Prevista)" para alagamento, esgoto, lixo e bueiro quando a chance de chuva nas próximas 24 horas passa de 60% (Open-Meteo), com +1 na urgência da matriz GUT (teto 5).
 - Encaminhamento de chamados por órgão, com regra de acesso por órgão no banco.
