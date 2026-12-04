@@ -60,3 +60,25 @@ describe('formatarKm', () => {
     expect(formatarKm(0.04)).toBe('0,0 km')
   })
 })
+
+describe('bônus de urgência por chuva prevista', () => {
+  const agora = new Date('2026-12-04T12:00:00Z')
+  const chamado = { id: '1', categoria: 'alagamento', status: 'pendente', created_at: '2026-12-04T10:00:00Z' }
+
+  it('soma 1 na urgência quando há risco', () => {
+    const base = calcularPontuacaoGUT(chamado, [], agora)
+    const comChuva = calcularPontuacaoGUT(chamado, [], agora, { probabilidadeChuva: 80 })
+    expect(comChuva.urgencia).toBe(base.urgencia + 1)
+    expect(comChuva.riscoClimatico).toBe(true)
+    expect(base.riscoClimatico).toBe(false)
+  })
+
+  it('não passa do teto 5 da matriz', () => {
+    const antigo = { ...chamado, created_at: '2026-11-01T10:00:00Z' }
+    expect(calcularPontuacaoGUT(antigo, [], agora, { probabilidadeChuva: 80 }).urgencia).toBe(5)
+  })
+
+  it('não muda categorias sem relação com chuva', () => {
+    expect(calcularPontuacaoGUT({ ...chamado, categoria: 'iluminacao' }, [], agora, { probabilidadeChuva: 90 }).riscoClimatico).toBe(false)
+  })
+})

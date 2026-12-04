@@ -9,6 +9,9 @@ vi.mock('../lib/useSessaoGestor', () => ({
 
 import DemoGestao from './DemoGestao'
 
+// Sem rede nos testes: a previsão de chuva falha em silêncio.
+vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('Failed to fetch') }))
+
 describe('demonstração do Painel de Gestão', () => {
   it('abre sem login, avisa que é fictício e muda o chamado só na memória', () => {
     const onSair = vi.fn()

@@ -4,6 +4,8 @@ import { expect, test } from '@playwright/test'
 // para não cair no aviso de problema repetido a menos de 50 m.
 async function abrirApp(page, ponto) {
   await page.context().setGeolocation(ponto)
+  // Serviços de terceiros ficam fora do teste: o app precisa funcionar sem eles.
+  await page.route(/nominatim\.openstreetmap\.org|open-meteo\.com/, (rota) => rota.abort())
   await page.addInitScript(() => {
     localStorage.setItem('zelador_onboarding_concluido', 'true')
     localStorage.setItem('zelador_onboarding_visto', '1')

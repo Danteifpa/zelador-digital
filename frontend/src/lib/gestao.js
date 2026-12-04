@@ -1,5 +1,6 @@
 // Funções puras do Painel de Gestão: priorização GUT, distâncias, datas e protocolo.
 import { estaResolvido, etapaDoEstado, normalizarEstado } from './status'
+import { temRiscoClimatico } from './riscoChuva'
 
 export const RAIO_RECURRENCIA_METROS = 500
 export const CENTRO_ANANINDEUA = [-1.365, -48.375]
@@ -61,17 +62,21 @@ export function tendenciaPorContexto(item, recorrente, dataAtual = new Date()) {
   return recorrente || periodoChuvoso ? 4 : 3
 }
 
-export function calcularPontuacaoGUT(item, ocorrencias = [], agora = new Date()) {
+export function calcularPontuacaoGUT(item, ocorrencias = [], agora = new Date(), { probabilidadeChuva = null } = {}) {
   const recorrente = ocorrencias.some((outro) => outro.id !== item.id && distanciaMetros(item, outro) <= RAIO_RECURRENCIA_METROS)
   const gravidade = categoriaGravidade(item.categoria)
-  const urgencia = urgenciaPorData(item.created_at, item.status, agora)
+  // Chuva prevista agrava drenagem e lixo: +1 na urgência, sem passar do teto 5 da matriz.
+  const riscoClimatico = temRiscoClimatico(item, probabilidadeChuva)
+  const urgencia = Math.min(5, urgenciaPorData(item.created_at, item.status, agora) + (riscoClimatico ? 1 : 0))
   const tendencia = tendenciaPorContexto(item, recorrente, agora)
   return {
     gravidade,
     urgencia,
     tendencia,
     pontuacao: gravidade * urgencia * tendencia,
-    recorrente
+    recorrente,
+    riscoClimatico,
+    probabilidadeChuva
   }
 }
 

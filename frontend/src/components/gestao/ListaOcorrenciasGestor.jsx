@@ -1,4 +1,5 @@
 import { AlarmClock, Flag, Users } from 'lucide-react'
+import { SeloRiscoChuva } from '../BadgeRiscoChuva'
 import { useState } from 'react'
 import { corCriticidade, eResolvida, etapaStatus, formatarData, protocoloCivico, rotuloCriticidade } from '../../lib/gestao'
 import { ESTADOS, normalizarEstado, rotuloDoEstado } from '../../lib/status'
@@ -97,6 +98,7 @@ export default function ListaOcorrenciasGestor({ revisarFoto, acaoEmAndamento, a
                   >
                     {rotuloCriticidade(item.gut.pontuacao)}
                   </span>
+                  {item.gut.riscoClimatico && <SeloRiscoChuva probabilidade={item.gut.probabilidadeChuva} />}
                   {estaDenunciada(item) && (
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 inline-flex items-center gap-1">
                       <Flag size={11} strokeWidth={2.5} aria-label="Denúncias" /> {item.total_denuncias}{item.foto_oculta ? ' · oculta' : ''}

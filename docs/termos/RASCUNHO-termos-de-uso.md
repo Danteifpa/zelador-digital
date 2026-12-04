@@ -53,6 +53,8 @@ O que **não** coletamos: nome, CPF, telefone ou e-mail de quem registra. O ende
 
 **Dados abertos:** a página "Transparência" permite baixar os registros sem foto, sem descrição e com a localização arredondada (cerca de 100 m).
 
+**Serviços consultados:** para preencher a rua e o bairro, o ponto do GPS é enviado ao OpenStreetMap (Nominatim). Para o alerta de chuva, a posição aproximada (cerca de 5 km) é enviada ao Open-Meteo. Esses serviços também veem o endereço de internet do aparelho.
+
 ## 6. Base legal (LGPD)
 
 O tratamento segue a Lei Geral de Proteção de Dados (Lei 13.709/2018). [Revisar com o(a) orientador(a): a base legal sugerida é o legítimo interesse (art. 7º, IX) para o funcionamento do app e a prevenção de abusos, e o consentimento (art. 7º, I) para as notificações, que você ativa e desativa quando quiser.]
